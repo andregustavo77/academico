@@ -1,0 +1,79 @@
+@model Professor
+
+<h2>Cadastrar Professor</h2>
+
+<form method="post"
+      asp-controller="Professor"
+      asp-action="CriarProfessor">
+
+    <div class="mb-3">
+        <label>Nome</label>
+
+        <input asp-for="Nome"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>CPF</label>
+
+        <input asp-for="Cpf"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>SIAPE</label>
+
+        <input asp-for="Siape"
+               class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Data Nascimento</label>
+
+        <input asp-for="DataNascimento"
+               type="date"
+               class="form-control" />
+    </div>
+
+    <!-- CURSO -->
+    <div class="mb-3">
+
+        <label>Curso</label>
+
+        <select asp-for="CursoId"
+                class="form-control"
+                asp-items="ViewBag.Cursos">
+
+            <option value="">
+                Selecione
+            </option>
+
+        </select>
+
+    </div>
+
+    <!-- DISCIPLINAS -->
+    <div class="mb-3">
+
+        <label>Disciplinas</label>
+
+        <select name="disciplinasSelecionadas"
+                class="form-control"
+                multiple>
+
+            @foreach (var disciplina in ViewBag.Disciplinas)
+            {
+                <option value="@disciplina.Id">
+                    @disciplina.Nome
+                </option>
+            }
+
+        </select>
+
+    </div>
+
+    <button class="btn btn-success">
+        Cadastrar
+    </button>
+
+</form>

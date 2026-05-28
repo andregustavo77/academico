@@ -1,0 +1,71 @@
+@{
+    ViewData["Title"] = "Acadêmico IFMT";
+}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">Sistema Acadêmico</h1>
+        <p class="lead">
+            Gerenciamento de alunos, professores, cursos e disciplinas.
+        </p>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h3>Alunos</h3>
+                    <p>Cadastro e gerenciamento de alunos.</p>
+
+                    <a asp-controller="Aluno"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        Listar Alunos
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h3>Professores</h3>
+                    <p>Cadastro de professores.</p>
+
+                    <a asp-controller="Professor"
+                       asp-action="Index"
+                       class="btn btn-success">
+                        Professores
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h3>Disciplinas</h3>
+                    <p>Gerencie disciplinas e cursos.</p>
+
+                    <a asp-controller="Disciplina"
+                       asp-action="Index"
+                       class="btn btn-warning">
+                        Disciplinas
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+        <a asp-controller="Aluno"
+           asp-action="Login"
+           class="btn btn-dark btn-lg">
+            Fazer Login
+        </a>
+    </div>
+
+</div>

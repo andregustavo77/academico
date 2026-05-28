@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container mt-5">
+
+    <div class="text-center">
+
+        <h1 class="display-4">
+            Sistema Acadêmico
+        </h1>
+
+        <p class="mt-4">
+            Projeto desenvolvido na disciplina de Programação Web I.
+        </p>
+
+        <hr class="mt-4 mb-5"/>
+
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+
+        <a class="btn btn-primary btn-lg"
+           asp-controller="Aluno"
+           asp-action="Index">
+            Listar Alunos
+        </a>
+
+        <a class="btn btn-success btn-lg"
+           asp-controller="Aluno"
+           asp-action="CriarAluno">
+            Cadastrar Aluno
+        </a>
+
+        <a class="btn btn-warning btn-lg"
+           asp-controller="Professor"
+           asp-action="Professores">
+            Listar Professores
+        </a>
+
+        <a class="btn btn-dark btn-lg"
+           asp-controller="Professor"
+           asp-action="CriarProfessor">
+            Cadastrar Professor
+        </a>
+
+        <a class="btn btn-info btn-lg"
+           asp-controller="Disciplina"
+           asp-action="Index">
+            Listar Disciplinas
+        </a>
+
+        <a class="btn btn-secondary btn-lg"
+           asp-controller="Disciplina"
+           asp-action="CriarDisciplina">
+            Cadastrar Disciplina
+        </a>
+
+    </div>
+
+</div>

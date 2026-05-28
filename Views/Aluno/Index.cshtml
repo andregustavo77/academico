@@ -1,0 +1,125 @@
+@model List<Academico.Models.Aluno>;
+
+@{
+    ViewData["Title"] = "Perfil Aluno";
+}
+
+@foreach (Aluno item in Model)
+{
+    <div class="card mb-3 w-100 mt-5">
+
+        <div class="row g-0">
+
+            <div class="col-md-4 w-30">
+
+                <img src="~/img/avatar.png"
+                     class="img-fluid rounded-start"
+                     alt="Avatar">
+
+            </div>
+
+            <div class="col-md-8">
+
+                <div class="card-body h-100 d-flex flex-column justify-content-around">
+
+                    <p class="card-text">
+                        <strong>Nome:</strong> @item.Nome
+                    </p>
+
+                    <p class="card-text">
+                        <strong>Data Nascimento:</strong>
+                        @item.DataNascimento.Day/
+                        @item.DataNascimento.Month/
+                        @item.DataNascimento.Year
+                    </p>
+
+                    <p class="card-text">
+                        <strong>Matrícula:</strong>
+                        @item.Matricula
+                    </p>
+
+                    <hr />
+
+                    <h5>Adicionar Disciplina</h5>
+
+                    <form method="post"
+                          asp-controller="Aluno"
+                          asp-action="VincularDisciplina">
+
+                        <input type="hidden"
+                               name="alunoId"
+                               value="@item.Id" />
+
+                        <select name="disciplinaId"
+                                class="form-select mb-3">
+
+                            @foreach (var disciplina in ViewBag.Disciplinas)
+                            {
+                                <option value="@disciplina.Id">
+
+                                    @disciplina.Nome
+
+                                </option>
+                            }
+
+                        </select>
+
+                        <button class="btn btn-success">
+
+                            Salvar Disciplina
+
+                        </button>
+
+                    </form>
+
+                    <hr />
+
+                    <h5>Disciplinas Cursadas</h5>
+
+                    @if (item.AlunoDisciplinas != null
+                   && item.AlunoDisciplinas.Count > 0)
+                    {
+                        <ul class="list-group">
+
+                            @foreach (var alunoDisciplina
+                           in item.AlunoDisciplinas)
+                            {
+                                <li class="list-group-item">
+
+                                    @alunoDisciplina.Disciplina.Nome
+
+                                </li>
+                            }
+
+                        </ul>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+
+                            Nenhuma disciplina vinculada.
+
+                        </div>
+                    }
+
+                    <div class="mt-4">
+
+                        <a class="btn btn-danger"
+                           asp-controller="Aluno"
+                           asp-action="ExcluirAluno"
+                           asp-route-id="@item.Id">
+
+                            Excluir
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+}

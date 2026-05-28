@@ -1,0 +1,15 @@
+@model Curso
+
+<form method="post" asp-action="CriarCurso">
+
+    <div class="form-group">
+        <label>Nome do Curso</label>
+
+        <input asp-for="Nome" class="form-control" />
+    </div>
+
+    <button class="mt-3 btn btn-success">
+        Salvar
+    </button>
+
+</form>

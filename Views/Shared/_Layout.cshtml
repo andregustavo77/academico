@@ -1,0 +1,243 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Academico</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/Academico.styles.css"
+          asp-append-version="true" />
+
+</head>
+
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+    <!-- NAVBAR -->
+    <header>
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+
+            <div class="container">
+
+                <!-- LOGO -->
+                <a class="navbar-brand fw-bold fs-4"
+                   href="/Home/Site">
+
+                    🎓 Academico
+
+                </a>
+
+                <!-- MOBILE -->
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#menu">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <!-- MENU -->
+                <div class="collapse navbar-collapse"
+                     id="menu">
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                        <li class="nav-item">
+                            <a class="nav-link text-white"
+                               href="/Home/Site">
+
+                                Home
+
+                            </a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+
+                            <a class="nav-link dropdown-toggle text-white"
+                               href="#"
+                               role="button"
+                               data-bs-toggle="dropdown">
+
+                                Alunos
+
+                            </a>
+
+                            <ul class="dropdown-menu">
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="/Aluno/Index">
+
+                                        Listar Alunos
+
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="/Aluno/CriarAluno">
+
+                                        Cadastrar Aluno
+
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="/Aluno/Login">
+
+                                        Login
+
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </li>
+
+                        <li class="nav-item dropdown">
+
+                            <a class="nav-link dropdown-toggle text-white"
+                               href="#"
+                               role="button"
+                               data-bs-toggle="dropdown">
+
+                                Cursos
+
+                            </a>
+
+                            <ul class="dropdown-menu">
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="/Curso/Index">
+
+                                        Listar Cursos
+
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="/Curso/Criar">
+
+                                        Novo Curso
+
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </li>
+
+                        <li class="nav-item dropdown">
+
+                            <a class="nav-link dropdown-toggle text-white"
+                               href="#"
+                               role="button"
+                               data-bs-toggle="dropdown">
+
+                                Professores
+
+                            </a>
+
+                            <ul class="dropdown-menu">
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="/Professor/Professores">
+
+                                        Listar Professores
+
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="/Professor/CriarProfessor">
+
+                                        Cadastrar Professor
+
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </li>
+
+                        <li class="nav-item">
+
+                            <a class="nav-link text-white"
+                               href="/Disciplina/Index">
+
+                                Disciplinas
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- CONTEÚDO -->
+    <main class="container flex-fill mt-4 mb-5">
+
+        @if (TempData["Mensagem"] != null)
+        {
+            <div class="alert alert-@TempData["Tipo"] shadow-sm">
+
+                @TempData["Mensagem"]
+
+            </div>
+        }
+
+        @RenderBody()
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-dark text-light text-center p-4 mt-auto">
+
+        <div class="container">
+
+            <h5 class="mb-1">
+                Sistema Acadêmico
+            </h5>
+
+            <small>
+                © 2026 - Desenvolvido em ASP.NET Core MVC + MySQL
+            </small>
+
+        </div>
+
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

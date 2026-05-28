@@ -1,0 +1,36 @@
+@model List<Academico.Models.Curso>
+
+<h1>Cursos</h1>
+
+<a href="/Curso/Criar" class="btn btn-primary">
+    Novo Curso
+</a>
+
+<hr />
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach(var curso in Model)
+        {
+            <tr>
+                <td>@curso.Id</td>
+                <td>@curso.Nome</td>
+
+                <td>
+                    <a class="btn btn-danger"
+                       href="/Curso/Excluir/@curso.Id">
+                        Excluir
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

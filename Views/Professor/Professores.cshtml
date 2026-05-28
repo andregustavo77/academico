@@ -1,0 +1,21 @@
+@model List<Professor>;
+
+@foreach (var item in Model)
+{
+    <div class="card mb-3 p-3">
+
+        <h3>Nome: @item.Nome</h3>
+
+        <p>CPF: @item.Cpf</p>
+
+        <p>SIAPE: @item.Siape</p>
+
+        <a class="btn btn-danger"
+           asp-action="ExcluirProfessor"
+           asp-controller="Professor"
+           asp-route-id="@item.Id">
+            Excluir
+        </a>
+
+    </div>
+}

@@ -1,0 +1,77 @@
+@model Disciplina
+
+@{
+    ViewData["Title"] = "Cadastrar Disciplina";
+}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">
+        Cadastrar Disciplina
+    </h2>
+
+    <form method="post"
+          asp-controller="Disciplina"
+          asp-action="CriarDisciplina">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Nome
+            </label>
+
+            <input asp-for="Nome"
+                   class="form-control" />
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Carga Horária
+            </label>
+
+            <input asp-for="CargaHoraria"
+                   type="number"
+                   class="form-control" />
+
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Período
+            </label>
+
+            <input asp-for="Periodo"
+                   class="form-control" />
+
+        </div>
+
+        <div class="mb-4">
+
+            <label class="form-label">
+                Curso
+            </label>
+
+            <select asp-for="CursoId"
+                    asp-items="ViewBag.Cursos"
+                    class="form-select">
+
+                <option value="">
+                    Selecione
+                </option>
+
+            </select>
+
+        </div>
+
+        <button class="btn btn-success">
+
+            Cadastrar
+
+        </button>
+
+    </form>
+
+</div>
